@@ -1,0 +1,51 @@
+const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
+;(async()=>{
+const browser=await chromium.launch({channel:'chrome'})
+try{
+const p=await browser.newPage({viewport:{width:1360,height:960}})
+p.on('pageerror',console.error)
+p.setDefaultTimeout(3500)
+await p.goto(require('node:url').pathToFileURL(require('node:path').join(__dirname,'data-structures','index.html')).href+'#circular')
+await p.evaluate(()=>document.fonts.ready)
+await p.screenshot({path:'queue.png',fullPage:true})
+await p.click('#enqueue')
+assert.equal(await p.evaluate(()=>frames[pos].rear),0)
+await p.click('#prev');await p.click('#next')
+for(let i of [78,82]){await p.fill('#value',String(i));await p.click('#enqueue')}
+assert(await p.isDisabled('#enqueue'))
+for(const v of [18,32,46,57,68,78,82]){
+assert.equal(await p.evaluate(()=>frames[pos].a[frames[pos].front]),v)
+await p.click('#dequeue')
+}
+assert(await p.isDisabled('#dequeue'))
+await p.click('#reset')
+await p.setViewportSize({width:390,height:844})
+await p.screenshot({path:'queue-mobile.png',fullPage:true})
+await p.click('#auto');await p.selectOption('select','3');await p.click('#play')
+await p.waitForFunction(()=>!timer&&pos===frames.length-1,null,{timeout:10000})
+assert(await p.evaluate(()=>frames[pos].front===frames[pos].rear))
+await p.click('#manual');await p.click('#edit');await p.fill('#values','12 34');await p.click('#apply')
+assert.equal(await p.innerText('.sequence'),'12 → 34')
+await p.click('#clearQueue');await p.click('#prev')
+assert.equal(await p.innerText('.sequence'),'12 → 34')
+await p.setViewportSize({width:1360,height:960})
+for(const i of [1,2]){
+ await p.click('[data-method="'+i+'"]')
+ await p.click('#clearQueue')
+ for(let j=1;j<=8;j++){await p.fill('#value',String(j));await p.click('#enqueue')}
+ assert(await p.isDisabled('#enqueue'))
+ assert((await p.innerText('.hub')).includes('/ 8'))
+ await p.click('[data-method="0"]')
+ assert.equal(await p.innerText('.sequence'),'1 → 2 → 3 → 4 → 5 → 6 → 7 → 8')
+ assert.equal(await p.getAttribute('[data-method="'+i+'"]','aria-pressed'),'true')
+ if(i===2)await p.screenshot({path:'queue-tag.png',fullPage:true})
+ for(let j=1;j<=8;j++)await p.click('#dequeue')
+ assert(await p.isDisabled('#dequeue'))
+ await p.click('#auto')
+ assert(await p.evaluate(()=>frames.some(f=>f.count===8)&&frames.at(-1).count===0))
+ await p.click('#manual')
+ await p.click('#enqueue')
+}
+console.log('PASS')
+}finally{await browser.close()}
+})()

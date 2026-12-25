@@ -1,0 +1,73 @@
+.circular #visual{display:flex;align-items:center;justify-content:center;gap:6%;height:auto;min-height:355px;padding:0 3%}
+.ring{position:relative;width:min(47%,370px);aspect-ratio:1;flex:none;container-type:inline-size}
+.ring:before{content:'';position:absolute;inset:16%;border:2px dashed #a3cabb;border-radius:50%}
+.slot,.index,.hub{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;font-family:var(--mono)}
+.slot{width:16%;aspect-ratio:1;border-radius:29%;font-size:6cqw;border:1px solid #91d3bc;background:linear-gradient(#cff3e6,#ace3cf);box-shadow:0 3px 6px #1738210b}
+.slot.head{background:linear-gradient(#169e78,#067e60);color:white;border-color:#07815f}
+.slot.tail{background:#fff2d9;border:2px solid #e8a042;color:#bf721c}
+.slot.vacant{background:#f5f8f7;border:1px dashed #b7c9c2;color:#9eafa9}
+.index{font-size:4cqw;color:#596f67}
+.hub{left:50%;top:50%;font:4cqw Manrope,sans-serif;color:#56716a;gap:4px}
+.hub strong{font:8cqw var(--mono);color:#174737}
+.hub strong small{font-size:5cqw;color:#7a958e}
+.hub span{font-size:3.4cqw}
+.queueInfo{width:min(44%,360px);background:#ffffffd9;padding:12px}
+.ptr{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ptr b{font:15px var(--mono);color:#076849;background:#e2f7ee;padding:5px 10px;border-radius:7px;width:75px;text-align:center}
+.rear b{background:#fff0d3;color:#975411}
+.ptr strong{font:22px var(--mono)}
+.ptr span,.order,.rule{font-size:13px;color:#60756e}
+.order{border-top:1px solid var(--edge);padding-top:18px;margin-top:21px}
+.sequence{font:17px/1.8 var(--mono);margin:6px 0 12px;color:#12694f}
+.rule{line-height:1.7}
+.circular #buttons{flex-wrap:wrap;justify-content:center}
+.circular #buttons button{padding:11px 14px}
+.circular #buttons button:disabled{opacity:.45;background:#edf2f0;border-color:#dae3de;color:#546860}
+.entry{padding:7px 10px;font-size:13px}
+.entry input{width:42px;font:18px var(--mono);text-align:center;color:#173c32}
+.entry:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #07815f17}
+.circular .control{flex-wrap:wrap}
+.circular #message{font-size:15px}
+.circular #complex div{display:flex;justify-content:space-between;align-items:center}
+#methodBar,#queueNotes{display:none}
+.circular #methodBar{display:flex;align-items:center;gap:8px;padding:14px 22px;background:white;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+#methodBar strong{margin-right:10px}
+#methodBar button{font-size:14px;color:#546961;background:#f5f7f6;border:1px solid transparent}
+#methodBar [aria-pressed=true]{background:#e5f7ef;color:#006b4c;border-color:#a1d6bf}
+#methodBar small{margin-left:auto;color:var(--sub)}
+.circular #queueNotes{display:block;padding:21px 24px;margin-top:20px;line-height:1.85}
+#queueNotes h3{padding:0}
+#queueNotes p{color:#526561;margin:10px 0}
+.comparisons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:18px 0}
+.comparisons article{border:1px solid var(--edge);padding:16px;border-radius:12px;font-size:13px}
+.comparisons .chosen{background:#f0fbf6;border-color:#afe0cb}
+.comparisons strong{font-size:15px}
+.comparisons code{font:12px var(--mono);color:#176746}
+.slot.head,.slot.tail,.slot.both{display:flex;flex-direction:column;justify-content:center;line-height:1.1;gap:2px}
+.slot small{font:600 3.3cqw/1.1 "Microsoft YaHei",sans-serif}
+.slot.head,.slot.both{background:#255ac9;color:white;border-color:#1747ad}
+.slot.both{box-shadow:0 0 0 3px #f5a632,0 0 0 5px white}
+.circular #legend .current{background:#255ac9}
+.ptr:not(.rear) b{color:#124ab5;background:#e6eeff}
+.rule b{color:#21483c}
+.circular .queueInfo{width:min(49%,416px)}
+.circular #visual{gap:4%}
+@media(max-width:740px){
+.circular #methodBar{padding:12px;gap:5px}
+#methodBar strong{width:100%}
+#methodBar button{font-size:13px;flex:1;padding:8px 3px}
+#methodBar small{margin:2px 0}
+.circular .queueInfo{width:95%}
+.circular #visual{flex-direction:column;padding:0;gap:4px}
+.ring{width:min(92%,315px)}
+.queueInfo{width:95%;padding:0 10px 8px}
+.ptr{margin:5px 0}.ptr b{font-size:13px}.ptr strong{font-size:17px}
+.order{margin:10px 0 0;padding-top:9px}
+.sequence{font-size:14px;margin:0}
+.rule{font-size:12px}
+.circular #buttons button{padding:10px 6px;gap:2px}
+.circular .entry{padding:8px 5px;gap:2px}
+.entry input{width:29px}
+.circular #legend{flex-wrap:wrap}
+.circular #complex b{font-size:12px}
+}

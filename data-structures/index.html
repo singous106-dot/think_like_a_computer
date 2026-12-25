@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动手学数据结构</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="circular.css">
+<header>
+<button id="menu" aria-label="算法目录"><i data-lucide="panel-left"></i></button>
+<strong><svg viewBox="0 0 36 36" width="34" height="34"><path fill="#0c805e" d="M2 9 18 1l16 8-16 8z"/><path fill="#41ba92" d="m2 14 16 8 16-8v6l-16 8-16-8z"/><path fill="#116149" d="m2 23 16 8 16-8v5l-16 8-16-8z"/></svg>动手学数据结构</strong>
+<button id="help"><i data-lucide="circle-help"></i>使用指南</button>
+</header>
+<aside><label><i data-lucide="search"></i><input id="query" placeholder="搜索算法…" aria-label="搜索算法"><kbd>/</kbd></label>
+<h4>算法目录</h4><nav></nav></aside>
+<main>
+<div class="heading"><div><div id="crumb"></div><h1></h1></div>
+<div class="modes"><button id="manual"><i data-lucide="mouse-pointer-2"></i>手动操作</button><button id="auto"><i data-lucide="play"></i>自动演示</button></div></div>
+<section id="studio">
+<div class="tools"><div id="legend"></div><div class="actions">
+<button id="random"><i data-lucide="shuffle"></i>换一组</button><button id="edit"><i data-lucide="sliders-horizontal"></i>自定义数据</button><b></b><button id="reset" title="重置" aria-label="重置"><i data-lucide="rotate-ccw"></i>重置</button><button id="expand" title="切换专注模式" aria-label="专注模式"><i data-lucide="maximize"></i></button></div></div>
+<div id="visual"></div>
+<div class="control"><div id="prompt" aria-live="polite"></div><div id="buttons"></div></div>
+<div class="timeline"><button id="prev" title="上一步"><i data-lucide="step-back"></i>上一步</button><input type="range" aria-label="跳转步骤" title="拖动跳转到指定步骤" min="0" id="range"><span id="count"></span><button id="next" title="下一步"><i data-lucide="step-forward"></i></button></div>
+</section>
+<div class="bottom">
+<section><h3><i data-lucide="code-xml"></i>算法伪代码 <small>Pseudocode</small></h3><div id="code"></div></section>
+<section><h3><i data-lucide="chart-no-axes-column"></i>运行统计</h3><div id="stats"></div><div id="complex"></div></section>
+</div></main>
+<dialog><form id="form"><h2></h2><div id="body"></div><footer><button type="button" id="cancel">关闭</button><button class="primary" id="apply">应用数据</button></footer></form></dialog>
+<script src="lucide.min.js"></script><script src="algorithms.js"></script><script src="circular.js"></script><script src="app.js"></script></html>
