@@ -6,38 +6,36 @@ const groups=[
  ['查找','scan-search','binary','linear'],
  ['排序','arrow-down-wide-narrow','bubble','select','insert','heap','merge']
 ]
-// 名称、英文名、最坏时间、辅助空间、伪代码
+// 名称、英文名、最坏时间、辅助空间
 const catalog={
- heap:['堆排序','Heap Sort','n log n','1','for p = n // 2 − 1 down to 0\n    siftDown(A, p, n)\nfor end = n − 1 down to 1\n    swap(A[0], A[end])\n    siftDown(A, 0, end)'],
- merge:['归并排序','Merge Sort','n log n','n','for width = 1, 2, 4, … while width < n\n    for each pair of runs L, R\n        while L and R are nonempty\n            if L[0] ≤ R[0]: take(L)\n            else: take(R)\n        append remaining elements\n    A = result'],
- circular:['循环队列','Circular Queue','1','1',''],
- bubble:['冒泡排序','Bubble Sort','n²','1','for end = n − 1 down to 1\n    for j = 0 to end − 1\n        if A[j] > A[j + 1]\n            swap(A[j], A[j + 1])'],
- select:['简单选择排序','Selection Sort','n²','1','for i = 0 to n − 2\n    min = i\n    for j = i + 1 to n − 1\n        if A[j] < A[min]: min = j\n    swap(A[i], A[min])'],
- insert:['直接插入排序','Insertion Sort','n²','1','for i = 1 to n − 1\n    j = i\n    while j > 0 and A[j − 1] > A[j]\n        swap(A[j − 1], A[j])\n        j = j − 1'],
- reverse:['顺序表逆置','Array Reversal','n','1','left = 0, right = n − 1\nwhile left < right\n    swap(A[left], A[right])\n    left++, right--'],
- stack:['顺序栈出栈','Stack Pop','n','1','while top ≥ 0\n    output(A[top])\n    top = top − 1'],
- queue:['顺序队列出队','Queue Dequeue','n','1','while front < rear\n    output(A[front])\n    front = front + 1'],
- binary:['折半查找','Binary Search','log n','1','low = 0, high = n − 1\nwhile low ≤ high\n    mid = floor((low + high) / 2)\n    if A[mid] == x: return mid\n    if A[mid] < x: low = mid + 1\n    else: high = mid − 1\nreturn −1'],
- linear:['顺序查找','Linear Search','n','1','for i = 0 to n − 1\n    if A[i] == x: return i\nreturn −1'],
- bfs:['广度优先遍历','BFS','V + E','V','mark(start), enqueue(start)\nwhile queue is not empty\n    v = dequeue(), visit(v)\n    for w in neighbors(v)\n        if unseen(w): mark(w), enqueue(w)'],
- dfs:['深度优先遍历','DFS','V + E','V','DFS(v):\n    mark(v), visit(v)\n    for w in neighbors(v)\n        if unseen(w): DFS(w)']
+ heap:['堆排序','Heap Sort','n log n','1'],
+ merge:['归并排序','Merge Sort','n log n','n'],
+ circular:['循环队列','Circular Queue','1','1'],
+ bubble:['冒泡排序','Bubble Sort','n²','1'],
+ select:['简单选择排序','Selection Sort','n²','1'],
+ insert:['直接插入排序','Insertion Sort','n²','1'],
+ reverse:['顺序表逆置','Array Reversal','n','1'],
+ stack:['顺序栈出栈','Stack Pop','n','1'],
+ queue:['顺序队列出队','Queue Dequeue','n','1'],
+ binary:['折半查找','Binary Search','log n','1'],
+ linear:['顺序查找','Linear Search','n','1'],
+ bfs:['广度优先遍历','BFS','V + E','V'],
+ dfs:['深度优先遍历','DFS','V + E','V']
 }
 for(const [i,k] of ['pre','mid','post'].entries()){
- let body=['    traverse(v.left)','    traverse(v.right)']
- body.splice(i,0,'    visit(v)')
- catalog[k]=[['先序遍历','中序遍历','后序遍历'][i],['Preorder','Inorder','Postorder'][i],'n','h',['traverse(v):','    if v == null: return',...body].join('\n')]
+ catalog[k]=[['先序遍历','中序遍历','后序遍历'][i],['Preorder','Inorder','Postorder'][i],'n','h']
 }
 const edges=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[4,5],[5,6]]
 function simulate(k,input,x){
  const a=input.slice(),n=a.length,frames=[],seq=[],ids=a.map((_,i)=>i)
- let active=[],fixed=[],line=0,round=1,comp=0,swaps=0,detail={},why=''
+ let active=[],fixed=[],round=1,comp=0,swaps=0,detail={},why=''
  function step(prompt,options,answer,reason){
   frames.push({a:a.slice(),ids:ids.slice(),active:active.slice(),fixed:fixed.slice(),seq:seq.slice(),
-   line,round,comp,swaps,prompt,options,answer,why:reason,reason:why,...detail})
+   round,comp,swaps,prompt,options,answer,why:reason,reason:why,...detail})
   why=reason
  }
  function finish(msg){
-  line=-1
+
   step(msg,[],null,'')
   return frames
  }
@@ -63,7 +61,7 @@ function simulate(k,input,x){
     const l=p*2+1,r=l+1,children=r<size?[l,r]:[l]
     const big=r<size&&a[r]>a[l]?r:l
     const tie=r<size&&a[l]===a[r],ok=a[p]>=a[big]
-    active=[p,...children];line=building?1:4
+    active=[p,...children];
     detail={stage:building?'build':'sort',root,path:path.slice(),phase:building?'建大根堆':'向下调整',size,parent:p,children}
     const choice=children.length===1?'唯一的孩子':tie?'左孩子（同值时选左）':'较大的孩子'
     step('若 '+a[p]+' 小于孩子，点击'+choice+'，否则选「无需交换」。',[],ok?-1:big,
@@ -79,12 +77,12 @@ function simulate(k,input,x){
    round=first-p+1
    sift(p,true)
   }
-  active=[0];line=-1
+  active=[0];
   detail={stage:'ready',phase:'大根堆已建好',size}
   step('最大值 '+a[0]+' 已在堆顶。观察整棵树，再开始排序。',['开始排序'],0,
     '每个父结点都不小于它的孩子，因此堆顶是当前最大值。')
   while(size>1){
-   active=[0,size-1];line=3;round=n-size+1
+   active=[0,size-1];round=n-size+1
    detail={stage:'sort',phase:'取出最大值',size,extract:true}
    step('点击堆顶 '+a[0]+' 或堆尾 '+a[size-1]+'，交换两者。',[],0,'最大值 '+a[0]+' 放到下标 '+(size-1)+'，堆的范围缩小一格。')
    swap(0,--size);fixed.push(size)
@@ -102,7 +100,7 @@ function simulate(k,input,x){
     while(i<mid||j<end){
      const both=i<mid&&j<end,left=j===end||(i<mid&&a[i]<=a[j]),pick=left?i:j
      active=[...(i<mid?[i]:[]),...(j<end?[j]:[])]
-     line=both?3:5
+
      detail={start,mid,end,width,i,j,out:out.slice(),writes,phase:'第 '+round+' 趟 · 段长 '+width}
      step(both?'点击较小的队首，相等时先取左侧。':'点击剩余段的队首，依次写入结果。',[],pick,
       !both?'只剩一段，按原顺序复制 '+a[pick]+'。':a[i]===a[j]?'两数相等，先取左侧，保持原有相对顺序。':
@@ -114,7 +112,7 @@ function simulate(k,input,x){
    }
    out.forEach((id,i)=>{ids[i]=id;a[i]=input[id]})
    if(width*2<n){
-    line=6;active=[]
+    active=[]
     detail={out:out.slice(),writes,width,passEnd:true,phase:'第 '+round+' 趟完成'}
     step('本趟已写满结果区，下一趟将合并更长的有序段。',['进入下一趟'],0,
      '每段最多 '+(width*2)+' 项，按相邻两段继续合并。')
@@ -122,14 +120,14 @@ function simulate(k,input,x){
   }
   detail={out:ids.slice(),writes}
  }else if(k==='bubble'){
-  line=2
+
   for(let r=n-1;r>0;r--){
    round=n-r
    for(let j=0;j<r;j++)pair(j,j+1)
    fixed.push(r)
   }
  }else if(k==='insert'){
-  line=2
+
   for(let i=1;i<n;i++){
    round=i
    for(let j=i;j>0;j--)if(!pair(j-1,j))break
@@ -139,18 +137,29 @@ function simulate(k,input,x){
   for(let i=0;i<n-1;i++){
    round=i+1
    let m=i
+   active=[i];detail={stage:'seed',i}
+   step('点击未归位区的第一个数，把它设为本轮初始最小值。',[],i,
+     '从下标 '+i+' 开始，先记住 '+a[i]+' 的位置。')
    for(let j=i+1;j<n;j++){
-    active=[m,j];line=3
-    step('当前最小值为 '+a[m]+'，要更新为 '+a[j]+' 吗？',['保持不变','更新最小值'],+(a[j]<a[m]),
-     a[j]<a[m]?a[j]+' 更小，更新最小值。':a[j]+' 不小于 '+a[m]+'，保留原最小值。')
-    comp++;if(a[j]<a[m])m=j
+    active=[m,j];detail={stage:'compare',i,m,j}
+    const smaller=a[j]<a[m]
+    step('当前最小值是 '+a[m]+'，遇到 '+a[j]+'，要更新吗？',['保留 '+a[m],a[m]===a[j]?'更新到下标 '+j:'更新为 '+a[j]],+smaller,
+      smaller?a[j]+' < '+a[m]+'，最小值下标改为 '+j+'，先不交换。':
+       a[j]+' ≥ '+a[m]+'，保留下标 '+m+' 的候选值。')
+    comp++
+    if(smaller)m=j
    }
-   if(m!==i){active=[m];line=4;step('点击未排序区的首位，放入 '+a[m]+'。',[],i,'本轮最小值应放到下标 '+i+'。');swap(i,m)}
+   active=[m];detail={stage:'place',i,m}
+   step(m===i?'最小值已在首位，点击它确认归位。':'比较结束。点击本轮最小值，把它换到下标 '+i+'。',[],m,
+    m===i?a[m]+' 已在下标 '+i+'，无需交换。':a[m]+' 是本轮最小值，与下标 '+i+' 的 '+a[i]+' 交换。')
+   if(m!==i)swap(i,m)
    fixed.push(i)
   }
+  detail={stage:'done'}
+  why+=' 最后一个数自动归位。'
  }else if(k==='reverse'){
   for(let i=0;i<(n>>1);i++){
-   line=2;round=i+1;active=[i,n-i-1]
+   round=i+1;active=[i,n-i-1]
    step('点击与左指针相对的右端元素。',[],n-i-1,'下标 '+i+' 和 '+(n-i-1)+' 的和为 '+(n-1)+'，交换后两端归位。')
    swap(i,n-i-1);fixed.push(i,n-i-1)
   }
@@ -161,7 +170,7 @@ function simulate(k,input,x){
   const binary=k==='binary'
   while(l<=r){
    const m=binary?(l+r)>>1:l,hit=x===a[m],lower=x<a[m]
-   detail={l,r,m};active=[m];line=binary?3:1;round=comp+1
+   detail={l,r,m};active=[m];round=comp+1
    const reason=hit?x+' 与当前值相等，查找成功。':binary?
     (lower?x+' < '+a[m]+'，high 移到 '+(m-1)+'。':x+' > '+a[m]+'，low 移到 '+(m+1)+'。'):
     x+' 与 '+a[m]+' 不相等，继续向右查找。'
@@ -178,7 +187,7 @@ function simulate(k,input,x){
   const stack=k==='stack'
   for(let t=0;t<n;t++){
    const i=stack?n-1-t:t
-   active=[i];line=1
+   active=[i];
    step(stack?'点击栈顶元素出栈。':'点击队首元素出队。',[],i,
     stack?'后进先出，取出栈顶 '+a[i]+'，top 减 1。':'先进先出，取出队首 '+a[i]+'，front 加 1。')
    seq.push(a[i]);fixed.push(i)
@@ -192,7 +201,7 @@ function simulate(k,input,x){
   const adjacent=i=>edges.filter(e=>e.includes(i)).map(e=>e[0]+e[1]-i).sort((a,b)=>a-b)
   let trail=[]
   function visit(i,reason){
-   line={pre:2,mid:3,post:4,bfs:2,dfs:1}[k]
+
    detail={path:path.slice(),trail,queue:bfs?queue.slice():[],rule}
    if(!bfs&&trail.length&&fixed.length){
     const back=trail.filter(v=>!path.includes(v)||fixed.includes(v))

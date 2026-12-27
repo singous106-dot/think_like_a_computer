@@ -113,13 +113,8 @@ const circular=(()=>{
   $('#count').textContent='步骤 '+pos+' / '+(frames.length-1)
   const r=$('#range');r.disabled=frames.length===1;r.max=frames.length-1;r.value=pos;r.style.setProperty('--pc',pos/Math.max(1,frames.length-1)*100+'%')
   const [emptyRule,fullRule]=rules[method]
-  const lines=['if not ('+fullRule+'):','    A[rear] = x','    rear = (rear + 1) % 8']
-  if(method)lines.push(method===1?'    count += 1':'    tag = 1')
-  const split=lines.length
-  lines.push('if not ('+emptyRule+'):','    x = A[front]','    front = (front + 1) % 8')
-  if(method)lines.push(method===1?'    count -= 1':'    tag = 0')
-  lines.forEach((s,i)=>lines[i]=s.replaceAll('&&','and'))
-  $('#code').innerHTML=lines.map((s,i)=>'<div class="'+((f.op==='入队'&&i<split)||(f.op==='出队'&&i>=split)?'highlight':'')+'"><small>'+(i+1)+'</small>'+s+'</div>').join('')
+  const event={'入队':'put','出队':'pop','清空':'clear'}[f.op]||''
+  showCpp(circularCpp(method,emptyRule,fullRule),'',event,names[method]+' · '+(f.op||'等待操作')+'　front = '+f.front+'　rear = '+f.rear)
   $('#stats').innerHTML='<div>当前长度<strong>'+n+'</strong></div><div>剩余容量<strong>'+(capacity()-n)+'</strong></div><div>单次操作<strong>O(1)</strong></div>'
   const calc=method===1?'count = '+n:method===2&&f.front===f.rear?'tag = '+f.tag+' → '+n:'('+f.rear+' − '+f.front+' + 8) % 8 = '+n
   $('#complex').innerHTML='队长 <b>'+calc+'</b><br>队空 <b>'+emptyRule+'</b><br>队满 <b>'+fullRule+'</b>'+(f.formula?'<br>本步 <b>'+f.formula+'</b>':'')

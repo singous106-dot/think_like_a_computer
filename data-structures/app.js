@@ -35,21 +35,21 @@ function controls(f,done,sort){
  const question=f.stage==='ready'&&autoMode?'大根堆已建好。点击「开始排序」继续演示。':f.prompt,labels=f.options
  const action=done?'已完成':autoMode?(timer?'演示中':'自动演示'):pick?'点击图中'+(tree()||graph()||key==='heap'?'结点':'元素'):'选择操作'
  const step=done?action:action+' · '+(sort&&!f.phase?'第 '+f.round+' 轮 · ':'')+'第 '+(pos+1)+' 步'
- $('#prompt').innerHTML='<div class="hint">'+icon(done?'circle-check':autoMode?'play':'mouse-pointer-click')+'</div><div><strong>'+step+'</strong><div id="message">'+question+'</div><div id="feedback" class="reason">'+f.reason+'</div></div>'
+ $('#prompt').innerHTML='<div class="hint">'+icon(done?'circle-check':autoMode?'play':'mouse-pointer-click')+'</div><div><strong>'+step+'</strong><div id="message">'+question+'</div><code id="liveCpp"></code><div id="feedback" class="reason">'+(f.reason?'上一步 · '+f.reason:'')+'</div></div>'
  const symbols={heap:['arrow-right'],merge:['arrow-right'],bubble:['equal','arrow-left-right'],insert:['equal','arrow-left-right'],binary:['arrow-left','check','arrow-right'],linear:['arrow-right','check'],select:['equal','refresh-cw']}
  $('#buttons').innerHTML=autoMode?'<label class="speed">速度<select aria-label="播放速度">'+[.5,1,1.5,2,3].map(v=>'<option '+(v===speed?'selected':'')+' value="'+v+'">'+v+'×</option>').join('')+'</select></label><button class="primary" id="play">'+icon(timer?'pause':'play')+(timer?'暂停演示':done?'重新演示':pos?'继续播放':'开始播放')+'</button>':done?'<button class="primary" id="again">'+icon('rotate-ccw')+'重新练习</button>':pick?(key==='heap'&&!f.extract?'<button data-answer="-1">无需交换</button>':'')+'<button id="tip">'+icon('lightbulb')+'查看提示</button>':labels.map((v,i)=>'<button data-answer="'+i+'">'+icon(symbols[key][i])+v+'</button>').join('')
  if(f.stage==='ready'&&autoMode&&!timer)$('#play').innerHTML=icon('play')+'开始排序'
  $('#next').innerHTML=(autoMode?'下一步':'演示这一步')+icon('step-forward')
  $('#next').title=autoMode?'前进一步':'自动完成当前操作'
  if(key==='binary'&&!autoMode)$('#buttons').insertAdjacentHTML('beforeend','<button id="miss">试试未命中</button>')
- $('#visual').inert=autoMode||!pick
+ $('#visual').inert=autoMode||(!pick&&!(key==='select'&&!done))
  $('#visual').classList.toggle('pick',pick&&!autoMode)
  $('#manual').setAttribute('aria-pressed',String(!autoMode))
  $('#auto').setAttribute('aria-pressed',String(autoMode))
 }
 let previous
 function draw(){
- const f=frames[pos],done=pos===frames.length-1,[cn,en,time,space,code]=catalog[key],sort=group()===5
+ const f=frames[pos],done=pos===frames.length-1,[cn,en,time,space]=catalog[key],sort=group()===5
  $('#crumb').innerHTML='数据结构 '+icon('chevron-right')+groups[group()][0]
  $('h1').innerHTML=cn+' <span>'+en+'</span>'
  $('#manual').className=autoMode?'':'on';$('#auto').className=autoMode?'on':''
@@ -63,7 +63,8 @@ function draw(){
  animateView(before,f)
  $('#range').max=frames.length-1;$('#range').value=pos;$('#range').style.setProperty('--pc',pos/(frames.length-1)*100+'%')
  $('#count').textContent='已完成 '+pos+' / '+(frames.length-1);$('#prev').disabled=!pos;$('#next').disabled=done
- $('#code').innerHTML=code.split('\n').map((s,i)=>'<div class="'+(i===f.line?'highlight':'')+'"><small>'+(i+1)+'</small>'+s.replaceAll('<','&lt;').replace(/\b(for|to|down|if|while|and|return|else|in|not)\b/g,'<b>$1</b>')+'</div>').join('')
+ const note=key==='select'&&!done?'i = '+f.i+(f.m!=null?'　minIndex = '+f.m:'')+(f.j!=null?'　j = '+f.j:''):done?'执行结束':'第 '+(pos+1)+' 步 · '+f.prompt
+ showCpp(cpp[key],cppTags(key,f,false),cppTags(key,frames[pos-1],true),note)
  const stats=key==='merge'?[['比较次数',f.comp],['写入次数',f.writes],['当前趟数',Math.min(f.round,Math.ceil(Math.log2(data.length)))]]:sort?[['比较次数',f.comp],['交换次数',f.swaps],['当前轮次',f.round]]:search()?[['目标值',target],['比较次数',f.comp]]:key==='reverse'?[['交换次数',f.swaps],['元素个数',data.length]]:[['输出序列',f.seq.join(' → ')||'—']]
  if(key==='heap')stats[2]=['已归位',f.fixed.length]
  $('#stats').innerHTML=stats.map(([a,b])=>'<div>'+a+'<strong>'+b+'</strong></div>').join('')
@@ -78,7 +79,7 @@ function play(){
  if(timer){stop();draw();return}
  if(pos===frames.length-1)pos=0
  if(frames[pos].stage==='ready')pos++
- timer=setInterval(()=>{if(++pos>=frames.length-1||frames[pos].stage==='ready')stop();draw()},(key==='heap'?2300:1250)/speed);draw()
+ timer=setInterval(()=>{if(++pos>=frames.length-1||frames[pos].stage==='ready')stop();draw()},(key==='heap'?2300:key==='select'?1900:1250)/speed);draw()
 }
 function reply(i){
  const f=frames[pos]
@@ -100,14 +101,18 @@ $('#buttons').onclick=e=>{
   target=Array.from({length:99},(_,i)=>i+1).find(v=>v>data[0]&&!data.includes(v))||1
   reset()
  }
- else if(b.id==='tip')$('#feedback').textContent=frames[pos].why
+ else if(b.id==='tip')$('#feedback').textContent='提示 · '+frames[pos].why
  else reply(+b.dataset.answer)
 }
 $('#buttons').onchange=e=>{speed=+e.target.value;if(timer){stop();play()}}
 $('#visual').onclick=e=>{
  let b=e.target.closest('[data-i]'),f=frames[pos]
  if(!b||autoMode||pos===frames.length-1)return
- if(!f.options.length)reply(+b.dataset.i)
+ if(key==='select'&&f.stage==='compare'){
+  const i=+b.dataset.i
+  if(i===f.m||i===f.j)reply(+(i===f.j))
+  else $('#feedback').textContent='只比较橙色和蓝色两项。'
+ }else if(!f.options.length)reply(+b.dataset.i)
 }
 $('#prev').onclick=()=>go(pos-1);$('#next').onclick=()=>go(pos+1)
 $('#range').oninput=e=>go(+e.target.value)

@@ -98,6 +98,25 @@ function renderView(f,done){
   html+='<div class="caption">结果区 · '+f.out.length+' / '+n+'</div>'+row(data.map((_,i)=>i<f.out.length?
     tile(null,mark(f.out[i]),(i===f.out.length-1?'hot':'written')+(f.passEnd&&(i+1)%(2*f.width)===0&&i<n-1?' divider':''),'','item'+f.out[i]):tile(null,'','hole')))
   if(new Set(data).size<n)html+='<div class="caption">字母代表原始位置，观察相同数字的先后顺序。</div>'
+ }else if(key==='select'){
+  const max=Math.max(...f.a)
+  const start=f.stage==='seed',compare=f.stage==='compare'
+  const locked=f.fixed.length
+  legend(['locked','已归位'],['idle','未归位'],['candidate','当前最小'],['scanning','比较项'])
+  const stage=start?'① 选初值':compare?'② 逐个比较':'③ 最小值归位'
+  const instruction=start?'从下标 '+f.i+' 开始':compare?'已查看 '+(f.j-f.i)+' / '+(n-f.i)+' 项':'本轮已看完 '+(n-f.i)+' 项'
+  html='<div class="selStep">'+(done?'全部归位':('第 '+f.round+' 轮　'+stage+'　'+instruction))+'</div>'
+  html+='<div class="selectionBars">'+f.a.map((v,i)=>{
+   const cur=i===f.m,scan=i===f.j,seed=start&&i===f.i
+   const role=has(i)?'locked':cur?'candidate':scan?'scanning':seed?'seed':'idle'
+   const label=has(i)?'✓':cur?'min':scan?'j':i===f.i?'i':''
+   const hint=has(i)?'已归位':cur?'当前最小值':scan?'比较项':seed?'首项':'未归位'
+   const allowed=!has(i)&&(!compare||cur||scan)
+   return '<div class="selCol '+role+'"><strong>'+label+'</strong>'+
+    '<button '+(!allowed?'disabled ':'')+'aria-label="下标 '+i+'，'+v+'，'+hint+'" data-i="'+i+'" data-token="bar'+f.ids[i]+'" style="height:'+Math.round(22+v/max*75)+'%">'+v+'</button><small>'+i+'</small></div>'
+  }).join('')+'</div>'
+  html+='<div class="selBands" style="--n:'+n+'">'+(locked?'<span style="grid-column:span '+locked+'">已归位 '+locked+'</span>':'')+
+   (locked<n?'<b style="grid-column:span '+(n-locked)+'">未归位 '+(n-locked)+'</b>':'')+'</div>'
  }else if(group()===5){
   const max=Math.max(...data)
   legend(base,['hot','比较中'],['settled',key==='insert'?'局部有序':'已排序'])

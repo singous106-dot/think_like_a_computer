@@ -10,6 +10,24 @@ const url=require('node:url').pathToFileURL(require('node:path').join(__dirname,
  p.setDefaultTimeout(3200)
  const show=async k=>{await p.goto(url+'#'+k);await p.waitForFunction(k=>key===k,k);await p.evaluate(()=>document.fonts.ready)}
  const snap=async k=>{await p.waitForTimeout(400);await p.screenshot({path:k+'.png'})}
+ await show('select')
+ await p.click('.seed button')
+ assert.match(await p.innerText('#code .highlight'),/a\[j\] < a\[minIndex\]/)
+ await p.click('[data-answer="0"]')
+ assert.equal(await p.evaluate(()=>pos),1)
+ await p.click('[data-answer="1"]')
+ assert.match(await p.innerText('#code .executed'),/minIndex = j/)
+ await p.evaluate(()=>go(frames.findIndex(f=>f.stage==='place')))
+ await p.click('.candidate button')
+ assert.match(await p.innerText('#code .executed'),/std::swap/)
+ assert.equal(await p.locator('.locked button:disabled').count(),1)
+ await p.click('.seed button')
+ await p.click('.candidate button')
+ await p.evaluate(()=>go(frames.findIndex(f=>f.round===4&&f.stage==='compare'&&f.j===6)))
+ assert.match(await p.innerText('#liveCpp'),/if \(a\[j\] < a\[minIndex\]\)/)
+ await p.mouse.move(0,0)
+ await p.waitForTimeout(450)
+ await p.screenshot({path:'selection.png',fullPage:true})
  await show('heap')
  await snap('heap')
  await p.click('#buttons [data-answer="-1"]')
@@ -54,13 +72,13 @@ const url=require('node:url').pathToFileURL(require('node:path').join(__dirname,
  await p.click('#reset')
  await snap('binary')
  await p.setViewportSize({width:375,height:812})
- for(const k of ['heap','merge','binary','queue','bfs','post','reverse']){
+ for(const k of ['select','heap','merge','binary','queue','bfs','post','reverse']){
   await show(k)
   await snap(k+'-mobile')
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),k)
  }
  assert.deepEqual(errors,[])
- for(const k of ['heap','merge','binary','reverse','queue','stack','bfs','dfs','pre','mid','post','bubble']){
+ for(const k of ['select','heap','merge','binary','reverse','queue','stack','bfs','dfs','pre','mid','post','bubble']){
   await show(k)
   if(!['bfs','dfs','pre','mid','post'].includes(k)){
    await p.click('#edit')
