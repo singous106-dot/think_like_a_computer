@@ -1,0 +1,88 @@
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+const url=require('node:url').pathToFileURL(require('node:path').join(__dirname,'data-structures','index.html')).href
+;(async()=>{
+ const browser=await chromium.launch({channel:'chrome'})
+ try{
+ const p=await browser.newPage({viewport:{width:1320,height:900}})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.setDefaultTimeout(3200)
+ const show=async k=>{await p.goto(url+'#'+k);await p.waitForFunction(k=>key===k,k);await p.evaluate(()=>document.fonts.ready)}
+ const snap=async k=>{await p.waitForTimeout(400);await p.screenshot({path:k+'.png'})}
+ await show('heap')
+ await snap('heap')
+ await p.click('#buttons [data-answer="-1"]')
+ assert.equal(await p.evaluate(()=>pos),0)
+ await p.click('.network .choice button')
+ assert.equal(await p.evaluate(()=>pos),1)
+ await p.click('#prev')
+ assert.equal(await p.evaluate(()=>pos),0)
+ assert.match(await p.innerText('#coach'),/初值为 47/)
+ assert.deepEqual(await p.locator('.heapOrder:visible span').allTextContents(),['3','2','1','0'])
+ await p.click('#intro button:last-of-type')
+ await snap('heap-sort')
+ await p.click('#prev')
+ assert.equal(await p.evaluate(()=>frames[pos].stage),'ready')
+ await snap('heap-ready')
+ await p.click('#buttons [data-answer="0"]')
+ assert(await p.evaluate(()=>frames[pos].extract))
+ await p.click('#intro button:first-of-type')
+ assert.equal(await p.evaluate(()=>pos),0)
+ await p.click('#auto')
+ await p.evaluate(()=>go(frames.findIndex(f=>f.stage==='ready')-1))
+ await p.selectOption('select','3')
+ await p.click('#play')
+ await p.waitForFunction(()=>!timer&&frames[pos].stage==='ready')
+ await p.click('#play')
+ assert(await p.evaluate(()=>timer&&frames[pos].extract))
+ await p.click('#manual')
+ await p.click('#reset')
+ await show('merge')
+ await p.evaluate(()=>go(frames.findIndex(f=>f.active.length===2&&f.a[f.i]===f.a[f.j])))
+ await snap('merge')
+ await p.click('.run:last-child .choice button')
+ assert.match(await p.innerText('#feedback'),/相等/)
+ await p.click('.run:first-child .choice button')
+ await p.evaluate(()=>go(frames.findIndex(f=>f.passEnd)))
+ await p.click('#buttons [data-answer="0"]')
+ assert.equal(await p.evaluate(()=>frames[pos].width),2)
+ await show('binary')
+ await p.click('#miss')
+ await p.evaluate(()=>go(frames.length-1))
+ assert.match(await p.innerText('#message'),/未找到/)
+ await p.click('#reset')
+ await snap('binary')
+ await p.setViewportSize({width:375,height:812})
+ for(const k of ['heap','merge','binary','queue','bfs','post','reverse']){
+  await show(k)
+  await snap(k+'-mobile')
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),k)
+ }
+ assert.deepEqual(errors,[])
+ for(const k of ['heap','merge','binary','reverse','queue','stack','bfs','dfs','pre','mid','post','bubble']){
+  await show(k)
+  if(!['bfs','dfs','pre','mid','post'].includes(k)){
+   await p.click('#edit')
+   await p.fill('#values','')
+   await p.click('#apply')
+   assert.match(await p.innerText('#error'),/不能为空/)
+   await p.fill('#values','98 12 98 12 98 12 49 26 31 42 51 72')
+   await p.click('#apply')
+  }
+  if(k==='heap')await snap('heap12')
+  await p.click('#auto')
+  await p.evaluate(()=>{
+   for(let i=0;i<frames.length;i++){
+    go(i)
+    if(document.documentElement.scrollWidth>innerWidth)throw Error(key+' overflow '+i)
+   }
+  })
+  await p.click('#manual')
+  await p.click('#again')
+  assert.equal(await p.evaluate(()=>pos),0)
+ }
+ assert.deepEqual(errors,[])
+ console.log('PASS')
+ }finally{await browser.close()}
+})()

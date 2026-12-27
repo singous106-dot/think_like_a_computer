@@ -13,7 +13,7 @@ for(let k in catalog){
  if(k==='circular')continue
  key=k;init()
  while(pos<frames.length-1){
- let f=frames[pos],btn=f.options.length?document.querySelector('[data-answer="'+f.answer+'"]'):document.querySelector('[data-i="'+f.answer+'"]')
+ let f=frames[pos],btn=f.options.length||f.answer===-1?document.querySelector('[data-answer="'+f.answer+'"]'):document.querySelector('[data-i="'+f.answer+'"]')
  btn.dispatchEvent(new MouseEvent('click',{bubbles:true}))
  if(frames[pos]===f)throw Error(k)
  }
