@@ -1,0 +1,107 @@
+#settings,.workHead,.workTools,.studyModes,.graphFields{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#settings{margin:-5px 0 15px;min-width:0;font-size:13px}
+#settings:empty,.working :is(#settings,#studio,.bottom,#heapNotes),.editing .timeline,.independent :is(#tip,#intro,#coach,#liveCpp,#heapNotes,#legend,.bottom>section:first-child),.independent #visual .network+.rail:not(:last-child){display:none!important}
+.studyModes{padding:3px;background:#e8efec;border-radius:10px;gap:2px}
+.studyModes button{padding:7px 12px;color:#61726c;border-radius:7px}
+.studyModes [aria-pressed=true]{background:white;color:#086d53;box-shadow:0 1px 4px #173d3020}
+#settings select,#settings>button:not(.primary),.workHead button,.workTools button:not(.primary),.workTools select{border:1px solid #d7e5de;background:#fff;color:#29604f;padding:8px 11px;font-size:13px}
+#settings .portal{color:#086647!important;background:#e3f6ef!important;border-color:#afdfce!important}
+#settings input[type=checkbox]{accent-color:var(--green);vertical-align:middle}
+#nodeValue,#workbench input{background:white;width:74px;padding:9px;border-radius:8px;border:1px solid #bad5ca;font:15px var(--mono)}
+#settings button:hover,.workHead button:not(:disabled):hover,.workTools button:not(:disabled):hover{box-shadow:inset 0 0 0 1px #188162}
+.graphFields label{flex:1}
+.editing .network button{touch-action:none;cursor:grab!important}
+#visual button.editingNode{outline:4px solid #e79a27;outline-offset:3px}
+body.independent #board{display:contents}
+body.independent .bottom{grid-template-columns:1fr}
+.independent .network line.on{stroke:#b8ccc4}
+.independent #visual:is([data-kind=stack],[data-kind=queue]) :is(.pointer,.caption:first-child),.independent .selTag{visibility:hidden}
+.independent :is(.unit.hot,.vertex.hot,.vertex.choice) button{color:#18483c!important;background:#d9f4ea!important;border-color:#a8ddcb!important;box-shadow:none!important}
+.independent #visual .selection .col:before{display:none}
+#workbench{background:white;border-radius:18px;border:1px solid var(--edge);overflow:hidden;box-shadow:0 4px 12px #173b3005}
+.workHead{padding:15px 20px;border-bottom:1px solid var(--edge)}
+.workHead strong{margin-right:auto;font-size:16px}
+.workBody{display:flex;flex-direction:column;align-items:center;gap:15px;min-height:330px;padding:24px 3%;background:radial-gradient(#dceae4 .85px,transparent 1px) center/18px 18px;container-type:inline-size}
+.workBody>*{max-width:100%}
+.workBody .labDot:disabled,.workBody .labCells button:disabled{opacity:1}
+.workBody .labCells button[data-i]:hover,.workBody .labDot[data-i]:hover{outline:3px solid #96c9b7}
+.workTools{justify-content:center}
+.workTools button,.workHead button{min-height:37px}
+.workTools .primary{background:#07815f;color:white}
+.workMsg,#workError:not(:empty){background:#edf8f3;color:#205744;padding:12px 16px;border-radius:10px;line-height:1.7;text-align:center}
+.workMsg.warning,#workError:not(:empty){background:#fff3e6;color:#98501a}
+.workCode{font:14px/1.7 var(--mono);background:#f4f7f6;padding:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.btScroll{overflow-x:auto;width:100%}
+.btMap{position:relative;margin:auto}
+.btNode{position:absolute;transform:translate(-50%,-50%);border:1px solid #8dc9b4;background:#e8f8f0;color:#165845;font:600 18px var(--mono);box-shadow:0 3px 5px #0f53450d}
+.btNode.empty{background:#fff3dc;border-color:#f2bd72;color:#925212}
+.btNode{border-radius:9px;display:flex;align-items:center;min-width:46px;justify-content:center;min-height:42px;font-size:15px}
+.btNode button{border-radius:7px;padding:10px}
+.btNode button+button{border-left:1px solid #94c7b6}
+.btMap svg{width:100%;height:100%;position:absolute}
+.btMap line{stroke:#92b8ab;stroke-width:2}
+.workBody .wideField{width:min(330px,100%)!important}
+.workBody table{background:white;border-collapse:collapse;font:14px/1.6 var(--mono);text-align:center}
+.workBody td,.workBody th{border:1px solid #dae8e2;padding:6px 10px}
+.workBody th{background:#eff8f4}
+@media(max-width:740px){
+ #settings{margin:0 0 10px;font-size:12px;gap:5px}
+ .studyModes{width:100%}.studyModes button{flex:1;padding:8px 4px}
+ .workHead{padding:12px;gap:5px}.workHead strong{width:100%}
+ .workHead button,.workTools button,#settings select,#settings>button:not(.primary){font-size:12px;padding:7px}
+ .workBody{padding:14px 10px;gap:11px}
+ .workBody td,.workBody th{padding:4px 6px;font-size:12px}
+ .workBody .labCells button{min-height:36px}
+ .workBody .labCells{flex-wrap:wrap}
+ .workBody .labCells button{flex:1 0 28px;max-width:42px}
+ .workMsg{font-size:13px;padding:9px}
+ .workTools{gap:6px}
+
+}
+.compareLine{width:min(100%,500px);overflow:auto;white-space:pre;font:600 clamp(14px,4cqw,20px)/1.6 var(--mono);letter-spacing:.15em;background:#f4faf7;border:1px solid #d8e7e0;border-radius:10px;padding:10px 16px;color:#224e40}
+.compareLine b{font-size:13px;color:var(--sub);letter-spacing:0}
+.compareLine mark{background:#07815f;color:white}
+.workBody .btScroll table th{white-space:nowrap}
+.workBody .labTree line{stroke:#93b5a8}
+.workBody .labCells button[data-i]{cursor:pointer}
+body.working .modes button{background:none;box-shadow:none;color:#63746e}
+#settings label{white-space:nowrap;gap:5px;padding:8px 9px}
+#settings label input{margin:0;width:auto}
+.graphFields label{white-space:nowrap}
+.graphFields label input{width:56px}
+
+@media(max-width:740px){
+ .workBody{padding:10px;gap:9px}
+ .workHead strong{font-size:15px}
+ .graphFields label{padding:7px}
+ #settings label{padding:7px 5px}
+ .workBody .labTree .labDot{font-size:13px}
+}
+.independent #visual .network .vertex.choice button{background:#d9f4ea}
+.independent #visual .selStep,.independent #visual .seed strong,.independent #visual .runs .pointer{visibility:hidden}
+.independent #visual .network line.on{stroke:#abc1b9}
+.independent #visual[data-kind="merge"]>.caption:first-child{display:none}
+.independent #visual .network+.rail:not(:last-child){display:none}
+.independent #visual[data-kind="reverse"] .pointer{visibility:hidden}
+.editing #visual .rail,.editing #visual .caption,.editing #visual .labRow,.editing #visual .chain,.editing #visual .labNote,.editing #legend{display:none}
+.editing .vertex:not(:has(.editingNode)) button{background:#d9f4ea;color:#18483c;border:1px solid #a8ddcb}
+@media(max-width:510px){
+ #visual .network.deep:not(.heap .network) .vertex{width:32px}
+ #visual .network.deep:not(.heap .network) .vertex button{min-height:32px;height:32px;font-size:14px}
+}
+.weights{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.weights label{white-space:nowrap;padding:6px 10px}
+.weights input{width:72px}
+@media(max-width:430px){.weights input{width:54px}.weights label{padding:5px}.weights{gap:6px}}
+.bookTools{display:flex;align-items:center;gap:2px;margin-left:auto;color:#50625e}
+#help{margin-left:0}
+#star[aria-pressed=true] svg{fill:#ffdb8c;color:#bc7910}
+.working #share{display:none}
+#body [data-open],#copyLink{color:#087858;background:#edf8f3;margin:3px}
+#shareLink{margin-bottom:12px}
+@media(max-width:740px){
+ #library{font-size:0;gap:0}
+ .bookTools button,#help{padding:7px}
+ .bookTools{gap:0}
+}
+@media(max-width:355px){header strong{font-size:14px}header strong svg{width:19px}.bookTools button,#help{padding:5px}}

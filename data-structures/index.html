@@ -5,20 +5,29 @@
 <link rel="stylesheet" href="circular.css">
 <link rel="stylesheet" href="views.css">
 <link rel="stylesheet" href="selection.css">
+<link rel="stylesheet" href="labs.css">
+<link rel="stylesheet" href="workbench.css">
+<link rel="stylesheet" href="standalone.css">
+<link rel="stylesheet" href="whiteboard.css">
 <header>
 <button id="menu" aria-label="算法目录"><i data-lucide="panel-left"></i></button>
 <strong><svg viewBox="0 0 36 36" width="34" height="34"><path fill="#0c805e" d="M2 9 18 1l16 8-16 8z"/><path fill="#41ba92" d="m2 14 16 8 16-8v6l-16 8-16-8z"/><path fill="#116149" d="m2 23 16 8 16-8v5l-16 8-16-8z"/></svg>动手学数据结构</strong>
-<button id="help"><i data-lucide="circle-help"></i>使用指南</button>
+<div class="bookTools">
+<button id="write" aria-label="打开白板写字" title="白板写字 (B)"><i data-lucide="pencil-line"></i><span>白板</span></button>
+<button id="showInk" title="隐藏批注" aria-label="隐藏批注" hidden><i data-lucide="eye"></i></button>
+<button id="star" aria-label="收藏当前实验"><i data-lucide="star"></i></button><button id="share" aria-label="分享实验进度" title="分享实验进度"><i data-lucide="share-2"></i></button><button id="library" title="学习记录" aria-label="学习记录"><i data-lucide="history"></i>学习记录</button></div><button id="help"><i data-lucide="circle-help"></i>使用指南</button>
 </header>
 <aside><label><i data-lucide="search"></i><input id="query" placeholder="搜索算法…" aria-label="搜索算法"><kbd>/</kbd></label>
+<div id="labLinks"></div>
 <h4>算法目录</h4><nav></nav></aside>
 <main>
 <div class="heading"><div><div id="crumb"></div><h1></h1></div>
 <div class="modes"><button id="manual"><i data-lucide="mouse-pointer-2"></i>手动操作</button><button id="auto"><i data-lucide="play"></i>自动演示</button></div></div>
+<div id="settings"></div><section id="workbench" hidden></section>
 <section id="studio">
 <div id="intro" hidden></div>
 <div class="tools"><div id="legend"></div><div class="actions">
-<button id="random"><i data-lucide="shuffle"></i>换一组</button><button id="edit"><i data-lucide="sliders-horizontal"></i>自定义数据</button><b></b><button id="reset" title="重置" aria-label="重置"><i data-lucide="rotate-ccw"></i>重置</button><button id="expand" title="切换专注模式" aria-label="专注模式"><i data-lucide="maximize"></i></button></div></div>
+<button id="random"><i data-lucide="shuffle"></i>换一组</button><button id="edit"><i data-lucide="sliders-horizontal"></i>自定义数据</button><b></b><button id="reset" title="重置" aria-label="重置"><i data-lucide="rotate-ccw"></i>重置</button><button id="focusWrite" aria-label="白板写字" title="白板写字 (B)"><i data-lucide="pencil-line"></i>白板</button><button id="expand" title="切换专注模式" aria-label="专注模式"><i data-lucide="maximize"></i></button></div></div>
 <div id="board"><div id="visual"></div><article id="coach" hidden></article></div>
 <div class="control"><div id="prompt" aria-live="polite"></div><div id="buttons"></div></div>
 <div class="timeline"><button id="prev" title="上一步"><i data-lucide="step-back"></i>上一步</button><input type="range" aria-label="跳转步骤" title="拖动跳转到指定步骤" min="0" id="range"><span id="count"></span><button id="next" title="下一步"><i data-lucide="step-forward"></i></button></div>
@@ -27,5 +36,36 @@
 <section><h3><i data-lucide="code-xml"></i>C++ 实现 <button id="copyCpp">复制代码</button></h3><div id="cppNote"></div><div id="codeKey"><span>当前操作</span><span>上一步执行</span></div><div id="code"></div></section>
 <section><h3><i data-lucide="chart-no-axes-column"></i>运行统计</h3><div id="stats"></div><div id="complex"></div></section>
 </div></main>
+<div id="inkLayer" hidden>
+ <canvas id="inkCanvas" aria-label="白板书写区域"></canvas>
+ <span id="inkCursor" hidden></span>
+</div>
+<div id="inkTools" role="group" aria-label="白板工具" hidden>
+ <div class="inkSwitch" role="group" aria-label="书写背景">
+  <button id="inkPage" aria-pressed="true" title="在实验页面写字"><i data-lucide="layers-2"></i>页面批注</button>
+  <button id="inkBlank" aria-pressed="false" title="切换到空白板"><i data-lucide="square"></i>空白板</button>
+ </div>
+ <div class="inkKit">
+  <div class="inkPens" role="group" aria-label="选择工具">
+   <button id="inkPen" title="画笔 (P)" aria-label="画笔" aria-pressed="true"><i data-lucide="pencil"></i><span>画笔</span></button>
+   <button id="inkEraser" title="橡皮 (E)" aria-label="橡皮" aria-pressed="false"><i data-lucide="eraser"></i><span>橡皮</span></button>
+   <button id="inkHand" title="移动页面" aria-label="移动页面" aria-pressed="false"><i data-lucide="hand"></i></button>
+  </div>
+  <div class="inkColors" role="group" aria-label="画笔颜色">
+   <input type="color" id="inkColor" title="自定义画笔颜色" aria-label="自定义画笔颜色" value="#e44948">
+  </div>
+  <div class="inkSizes" role="group" aria-label="笔画粗细">
+   <button data-weight="0" aria-label="细" title="细"><i></i></button>
+   <button data-weight="1" aria-label="中" title="中"><i></i></button>
+   <button data-weight="2" aria-label="粗" title="粗"><i></i></button>
+  </div>
+ </div>
+ <div class="inkActions">
+  <button id="inkUndo" title="撤销一笔 (Ctrl+Z)" aria-label="撤销笔迹" disabled><i data-lucide="undo-2"></i></button>
+  <button id="inkRedo" title="重做一笔 (Ctrl+Y)" aria-label="重做笔迹" disabled><i data-lucide="redo-2"></i></button>
+  <button id="inkClear" title="清空当前笔迹，可撤销" aria-label="清空当前笔迹" disabled><i data-lucide="trash-2"></i><span>清空</span></button>
+ </div>
+ <button id="inkDone" class="primary" title="结束书写 (Esc)"><i data-lucide="check"></i>完成</button>
+</div>
 <dialog><form id="form"><h2></h2><div id="body"></div><footer><button type="button" id="cancel">关闭</button><button class="primary" id="apply">应用数据</button></footer></form></dialog>
-<script src="lucide.min.js"></script><script src="cpp.js"></script><script src="algorithms.js"></script><script src="circular.js"></script><script src="views.js"></script><script src="lessons.js"></script><script src="app.js"></script></html>
+<script src="lucide.min.js"></script><script src="cpp.js"></script><script src="algorithms.js"></script><script src="circular.js"></script><script src="views.js"></script><script src="lessons.js"></script><script src="labs.js"></script><script src="linear.js"></script><script src="strings.js"></script><script src="trees.js"></script><script src="graphs.js"></script><script src="sorting.js"></script><script src="structures.js"></script><script src="practice.js"></script><script src="workbench.js"></script><script src="search-trees.js"></script><script src="challenges.js"></script><script src="pointer-lab.js"></script><script src="standalone.js"></script><script src="library.js"></script><script src="app.js"></script><script src="whiteboard.js"></script></html>

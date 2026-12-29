@@ -1,0 +1,83 @@
+body.extra #visual{height:auto;gap:14px;min-width:0;container-type:inline-size}
+.extra #visual button:disabled{opacity:1}
+.labCaption,.labNote,.labRow{text-align:center;max-width:100%}
+.labCaption{font-size:16px;font-weight:650;letter-spacing:.02em}
+.labNote,.labRow>b{font-size:13px;color:#5a716b;line-height:1.7}
+.labRow{width:100%}
+.labRow>b{display:block;font-weight:550}
+.labRow>b:not(:empty){margin-bottom:6px}
+.labCells,.chain,.ticks{display:flex;align-items:center;justify-content:center;gap:clamp(2px,1cqw,9px);width:100%}
+.labCells button,.chain span,.labDot{
+ font:600 clamp(13px,3.8cqw,18px)/1.25 var(--mono);background:#f0faf6;border:1px solid #adcfc1;color:#20574a;
+ padding:0;flex:0 1 55px;min-width:0;min-height:44px;position:relative;gap:3px;
+ flex-direction:column;box-shadow:0 2px 2px #13584108;border-radius:9px
+}
+.labCells button:has(small){min-height:60px}
+.labCells small{font:500 12px var(--mono);color:#667f78}
+.labCells .focusCell,.labDot.activeNode{background:var(--green);border-color:#067756;color:white}
+.focusCell small{color:#e1fff3}
+.labCells .markedCell,.labDot.nearNode{background:#e6eeff;border-color:#98b5ed;color:#2657a6}
+.markedCell small{color:#436698}
+.labCells .blankCell{border-style:dashed;background:#fbfcfc;color:#9aaba6}
+.extra #visual.pick [data-i]{cursor:pointer;transition:box-shadow .14s}
+.extra #visual.pick [data-i]:is(:hover,:focus-visible){box-shadow:0 0 0 3px #76d3b9;color:#064b3c;background:#dcf7ed}
+.chain{flex-wrap:wrap;color:#45685c}
+.chain span{flex:0 0 auto;min-width:38px;padding:9px;min-height:36px}
+.chain i{font:18px var(--mono);color:#789b90}
+.labMatrix{width:min(100%,340px);display:grid;gap:5px}
+.labMatrix button{min-height:38px;font-size:15px}
+.ticks{gap:5px}
+.ticks+.ticks{margin-top:-9px}
+.ticks i{width:14px;height:14px;background:#dfebe6;border-radius:3px}
+.ticks .on{background:#169574}
+.labTree{position:relative;width:min(100%,690px)}
+.labTree svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.labTree line{stroke:#b7cbc4;stroke-width:2}
+.labTree .labDot{display:flex;position:absolute;transform:translate(-50%,-50%);width:clamp(27px,8.5cqw,46px);aspect-ratio:1;min-height:0;border-radius:50%;font-size:clamp(12px,3.5cqw,17px)}
+.weighted{width:min(100%,480px);aspect-ratio:480/224}
+.weighted g{color:#8ca79e}
+.weighted .nowEdge{color:#e69032}
+.weighted .usedEdge{color:#07815f}
+.weighted line{stroke:currentColor;stroke-width:2.5}
+.weighted :is(.nowEdge,.usedEdge) line{stroke-width:4}
+.weighted path{fill:currentColor}
+.weighted rect{fill:white;stroke:currentColor}
+.weighted text{font:600 18px var(--mono);text-anchor:middle;fill:#23493e}
+.extra #buttons{flex-wrap:wrap;justify-content:center;max-width:100%}
+.extra .control{flex-wrap:wrap}
+.extra #prompt{flex:1 1 300px;min-width:0}
+.extra #liveCpp{white-space:pre-wrap;overflow-wrap:anywhere}
+.extra #buttons button{padding:10px 14px}
+.extra #legend .hot{background:var(--green)}
+.extra #legend .choice{background:#86ace8}
+@container (max-width:450px){
+ .chain{gap:3px}
+ .chain span{min-width:24px;min-height:30px;padding:6px 4px}
+ .chain i{font-size:12px}
+ .labCells button{border-radius:6px}
+ .labCells button:has(small){min-height:50px}
+ .labCells small{font-size:11px}
+ .labCaption{font-size:14px}
+ .weighted text{font-size:21px}
+}
+@media(max-width:780px){
+ .extra #prompt{flex:auto;width:100%}
+ .extra #buttons{gap:6px}
+ .extra #buttons button{padding:10px 8px;font-size:13px}
+ .extra h1{font-size:22px}
+}
+.labBranches{display:flex;align-items:center;gap:clamp(3px,1cqw,12px);color:#72938a;width:min(100%,490px);padding-top:20px;background:linear-gradient(#c3d7d1,#c3d7d1) no-repeat center 9px/66.66% 2px;position:relative}
+.labBranches div{background:#f0faf6;border:1px solid #adcfc1;padding:10px 2px;flex:1;text-align:center;color:#20574a;font:600 clamp(12px,3.4cqw,17px) var(--mono);border-radius:9px;position:relative}
+.labBranches div:before,.labBranches:before{content:"";position:absolute;background:#c3d7d1;top:-12px;left:50%;height:12px;width:2px}
+.labBranches:before{top:-14px;height:24px}
+.labBranches small{display:block;margin-bottom:6px;font-size:12px}
+.labBranches .here{background:var(--green);color:white}
+@media(max-width:520px){.extra #visual{gap:10px;padding-inline:3%}.extra #buttons:has(button:nth-child(4)) button{flex:1 0 45%}}
+.adjRows{width:min(100%,440px);display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.adjRows div{background:#f2faf6;border:1px solid #c5e2d6;padding:6px;color:#355851;border-radius:7px;font:500 clamp(12px,3.7cqw,16px) var(--mono)}
+.adjRows b{color:#057857}
+@media(max-width:520px){
+ .extra h1 span{display:block;font-size:13px;margin:3px 0 0}
+ .extra .labRow>b:not(:empty){margin-bottom:3px}
+ .extra .labCells button:has(small){min-height:46px}
+}

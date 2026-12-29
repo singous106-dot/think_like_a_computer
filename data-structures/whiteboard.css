@@ -1,0 +1,96 @@
+/* The writing tools take the place of the site header. */
+#write{color:#057953;background:#e6f6ef;gap:6px;padding:8px 13px;margin-right:8px}
+#write:hover{background:#d5efe5}
+#showInk{position:relative;color:var(--green)}
+#showInk[aria-pressed=false]{color:var(--sub)}
+#showInk[aria-pressed=false]::after{content:'';position:absolute;width:20px;height:1.5px;background:currentColor;transform:rotate(45deg);box-shadow:0 1px white}
+body:not(.focus) #focusWrite,#inkLayer[hidden],#inkTools[hidden],#showInk[hidden],#inkCursor[hidden]{display:none}
+body.inking::before{display:block;content:'';height:var(--ink-offset,0)}
+.inking aside{opacity:.55}
+#inkLayer{position:fixed;inset:0 0 0 auto;z-index:10;pointer-events:none;overflow:hidden}
+#inkLayer.blank{background-color:#fff;background-image:radial-gradient(#d8e5e0 .85px,transparent .95px);background-size:24px 24px}
+.inking #inkLayer{pointer-events:auto;user-select:none;touch-action:none;-webkit-touch-callout:none}
+#inkCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#inkLayer[data-tool=eraser] canvas{cursor:none}
+#inkLayer[data-tool=hand] canvas{cursor:grab}
+#inkLayer[data-tool=hand] canvas:active{cursor:grabbing}
+#inkCursor{position:fixed;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;background:var(--nib);width:var(--diameter);height:var(--diameter)}
+#inkLayer[data-tool=eraser] #inkCursor{background:#ffffff5c;box-shadow:0 0 0 1.3px #425f58,0 0 0 2.3px white}
+#inkTools,.inkKit,.inkSwitch,.inkColors,.inkPens,.inkSizes,.inkActions{display:flex;align-items:center;gap:3px}
+#inkTools{position:fixed;inset:0 0 auto;z-index:11;min-height:70px;justify-content:center;gap:clamp(12px,2.3vw,38px);padding:9px 15px;border-bottom:1px solid var(--edge);background:white;color:#415e55;box-shadow:0 3px 12px #103b300a;user-select:none}
+#inkTools button{padding:0 10px;height:36px;gap:6px;font-size:14px}
+#inkTools svg{width:18px;height:18px}
+#inkTools button:focus-visible,#inkColor:focus-visible{outline:2px solid #07815f;outline-offset:1px}
+#inkTools button[aria-pressed=true]{background:#e2f5ed;color:#057957}
+.inkSwitch{border-radius:11px;padding:4px;background:#eff4f2}
+#inkTools .inkSwitch button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #123e301a}
+#inkTools #inkDone{padding-inline:17px;color:white;background:var(--green)}
+#inkTools #inkDone:hover{background:#096c51}
+#inkTools #inkClear:hover:enabled{background:#fff1ee;color:#b63832}
+.inkKit{gap:16px}
+.inkColors{gap:2px;padding-inline:14px;border-inline:1px solid var(--edge)}
+#inkTools .inkColors button,#inkTools .inkSizes button{width:31px;height:32px;padding:0}
+#inkTools .inkColors button{border-radius:50%;background:transparent}
+.inkColors button::before,#inkColor{content:"";display:block;width:20px;height:20px;background:var(--swatch);border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #17322a17;transition:box-shadow .12s}
+.inkColors button:hover::before,.inkColors button[aria-pressed=true]::before{box-shadow:0 0 0 1.8px var(--swatch)}
+#inkColor{appearance:none;-webkit-appearance:none;display:block;cursor:pointer;width:24px;height:24px;padding:0;margin:0 4px;background:conic-gradient(#fa5959,#f9d14b,#38bd87,#3386fa,#af58df,#fa5959)}
+#inkColor::-webkit-color-swatch-wrapper{padding:4px}
+#inkColor::-webkit-color-swatch{border-radius:50%;border:1px solid white}
+#inkColor::-moz-color-swatch{border-radius:50%;border:4px solid transparent}
+#inkColor.custom{box-shadow:0 0 0 2px var(--custom)}
+.inkSizes i{height:var(--dot);width:var(--dot);display:block;background:currentColor;border-radius:50%}
+.inkSizes [data-weight="0"]{--dot:4px}
+.inkSizes [data-weight="1"]{--dot:7px}
+.inkSizes [data-weight="2"]{--dot:11px}
+@media(max-width:1120px){
+ #inkTools{gap:12px}
+ .inkKit{gap:9px}
+ #inkTools button{padding-inline:8px}
+ .inkColors{padding-inline:9px}
+ .inkPens span,.inkActions span{display:none}
+}
+@media(max-width:925px){
+ #inkTools{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;min-height:0;padding:6px 14px 8px}
+ .inkSwitch{justify-self:start;padding:3px}
+ .inkKit{grid-row:2;grid-column:1/-1;justify-content:center;gap:18px}
+ #inkTools button{height:34px}
+ .inkPens span,.inkActions span{display:inline}
+ .inkColors{gap:4px;padding-inline:16px}
+}
+@media(max-width:590px){
+ #inkTools{padding:5px 8px 7px;gap:5px 4px}
+ #inkTools button{height:33px;padding-inline:7px;gap:4px;font-size:13px}
+ #inkTools #inkDone{padding-inline:10px}
+ .inkSwitch svg,.inkPens span,.inkActions span{display:none}
+ .inkKit{gap:5px;justify-content:space-evenly}
+ .inkColors{padding-inline:5px;gap:0}
+ .inkPens,.inkSizes,.inkActions{gap:0}
+ #inkTools .inkColors button,#inkTools .inkSizes button{width:clamp(24px,7vw,31px)}
+ .inkColors button::before{height:16px;width:16px}
+ #inkColor{width:21px;height:21px;margin-inline:3px}
+}
+@media(max-width:490px){
+ #write{margin-right:0;padding:7px}
+ #write span{display:none}
+ header strong{white-space:nowrap}
+}
+@media(max-width:410px){
+ header{gap:2px}
+ #menu,.bookTools button,#write,#help{padding:6px}
+ #inkTools button,#inkTools #inkDone{padding-inline:5px}
+ .inkColors{padding-inline:2px}
+ .inkKit{gap:3px}
+}
+@media(max-width:374px){
+ #menu,.bookTools button,#write,#help{padding:5px}
+ header strong{font-size:14px;gap:3px}
+ header strong svg{width:18px}
+ #inkTools{padding-inline:4px}
+ #inkTools #inkDone svg{display:none}
+ #inkTools .inkColors button,#inkTools .inkSizes button{width:22px}
+ #inkTools .inkPens button{padding-inline:4px}
+ .inkColors button::before{height:14px;width:14px}
+}
+@media(max-width:335px){
+ header:has(#showInk:not([hidden])) strong svg{display:none}
+}

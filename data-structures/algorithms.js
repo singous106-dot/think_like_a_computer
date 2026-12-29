@@ -1,10 +1,11 @@
+const chapter=(id,...fields)=>Object.assign(fields,{id})
 const groups=[
- ['线性表','between-horizontal-start','reverse'],
- ['栈与队列','layers','stack','queue','circular'],
- ['树与二叉树','network','pre','mid','post'],
- ['图','waypoints','bfs','dfs'],
- ['查找','scan-search','binary','linear'],
- ['排序','arrow-down-wide-narrow','bubble','select','insert','heap','merge']
+ chapter('list','线性表','between-horizontal-start','reverse'),
+ chapter('stack','栈与队列','layers','stack','queue','circular'),
+ chapter('tree','树与二叉树','network','pre','mid','post'),
+ chapter('graph','图','waypoints','bfs','dfs'),
+ chapter('search','查找','scan-search','binary','linear'),
+ chapter('sort','排序','arrow-down-wide-narrow','bubble','select','insert','heap','merge')
 ]
 // 名称、英文名、最坏时间、辅助空间
 const catalog={
@@ -25,8 +26,7 @@ const catalog={
 for(const [i,k] of ['pre','mid','post'].entries()){
  catalog[k]=[['先序遍历','中序遍历','后序遍历'][i],['Preorder','Inorder','Postorder'][i],'n','h']
 }
-const edges=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[4,5],[5,6]]
-function simulate(k,input,x){
+function simulate(k,input,x,shape={}){
  const a=input.slice(),n=a.length,frames=[],seq=[],ids=a.map((_,i)=>i)
  let active=[],fixed=[],round=1,comp=0,swaps=0,detail={},why=''
  function step(prompt,options,answer,reason){
@@ -195,46 +195,54 @@ function simulate(k,input,x){
   active=[]
   return finish(stack?'栈已空，top = −1。':'队列已空，front 与 rear 重合。')
  }else{
-  const seen=new Set(),path=[],queue=[0],bfs=k==='bfs',dfs=k==='dfs'
-  const rule={pre:'先序 · 根 → 左 → 右',mid:'中序 · 左 → 根 → 右',post:'后序 · 左 → 右 → 根',
-    bfs:'广度优先 · 邻接点按编号升序入队',dfs:'深度优先 · 优先走编号较小的未发现邻点'}[k]
-  const adjacent=i=>edges.filter(e=>e.includes(i)).map(e=>e[0]+e[1]-i).sort((a,b)=>a-b)
-  let trail=[]
-  function visit(i,reason){
-
-   detail={path:path.slice(),trail,queue:bfs?queue.slice():[],rule}
-   if(!bfs&&trail.length&&fixed.length){
-    const back=trail.filter(v=>!path.includes(v)||fixed.includes(v))
-    if(back.length&&dfs)why+=' 回退到顶点 '+back.at(-1)+'。'
+  const seen=new Set(),path=[],bfs=k==='bfs',dfs=k==='dfs',isGraph=bfs||dfs
+  const start=shape.start??0,order=shape.desc?'降序':'升序'
+  const rule=isGraph?'起点 '+a[start]+' · 邻点'+order+' · 未访问顶点按字母顺序接续':
+   {pre:'先序 · 根 → 左 → 右',mid:'中序 · 左 → 根 → 右',post:'后序 · 左 → 右 → 根'}[k]
+  const adj=a.map(()=>[])
+  if(isGraph){
+   const links=shape.links??a.slice(1).map((_,i)=>[i,i+1])
+   for(const [u,v] of links){
+    adj[u].push(v)
+    if(!shape.directed)adj[v].push(u)
    }
-   step('点击下一个要访问的'+(bfs||dfs?'顶点。':'结点。'),[],i,reason)
-   trail=[];seq.push(a[i]);fixed.push(i)
+   for(const row of adj)row.sort((u,v)=>shape.desc?v-u:u-v)
+  }
+  let trail=[]
+  function visit(i,why,queue=[]){
+   detail={path:path.slice(),trail,queue:queue.slice(),rule}
+   step('点击下一个要访问的'+(isGraph?'顶点。':'结点。'),[],i,why)
+   seq.push(a[i]);fixed.push(i);trail=[]
   }
   function walk(i){
-   if(i>=n||seen.has(i))return
+   if(i==null||i>=n||seen.has(i))return
    seen.add(i);path.push(i);trail.push(i)
    if(dfs){
-    visit(i,'沿未访问的邻点深入到 '+i+'，已访问的顶点不再入栈。')
-    for(const j of adjacent(i))walk(j)
+    visit(i,'访问 '+a[i]+'，先深入未访问的邻点，走不通再回退。')
+    for(const j of adj[i])walk(j)
    }else{
+    const [left,right]=shape.kids?shape.kids[i]:[2*i+1,2*i+2]
     if(k==='pre')visit(i,'先访问根 '+a[i]+'，再遍历左右子树。')
-    walk(2*i+1)
+    walk(left)
     if(k==='mid')visit(i,'左子树已处理，访问根 '+a[i]+'。')
-    walk(2*i+2)
-    if(k==='post')visit(i,'两棵子树都已处理，访问根 '+a[i]+'。')
+    walk(right)
+    if(k==='post')visit(i,'子树都已处理，访问根 '+a[i]+'。')
    }
    path.pop();if(path.length)trail.push(path.at(-1))
   }
-  if(bfs){
-   seen.add(0)
-   while(queue.length){
-    const i=queue[0],next=adjacent(i).filter(j=>!seen.has(j))
-    visit(i,'顶点 '+i+' 出队，'+(next.length?'新发现的 '+next.join('、')+' 依次入队。':'没有新的邻接点需要入队。'))
-    queue.shift();for(const j of next){seen.add(j);queue.push(j)}
+  for(const root of isGraph?[start,...ids]:[0]){
+   if(seen.has(root))continue
+   if(!bfs){walk(root);continue}
+   seen.add(root)
+   const q=[root]
+   for(let head=0;head<q.length;head++){
+    const i=q[head],next=adj[i].filter(j=>!seen.has(j))
+    visit(i,'顶点 '+a[i]+' 出队，'+(next.length?next.map(v=>a[v]).join('、')+' 依次入队。':'没有新的邻接点。'),q.slice(head))
+    for(const j of next){seen.add(j);q.push(j)}
    }
-  }else walk(0)
+  }
   detail={path:[],trail,queue:[],rule}
-  return finish('遍历完成，共访问 '+n+' 个'+(bfs||dfs?'顶点。':'结点。'))
+  return finish('遍历完成，共访问 '+n+' 个'+(isGraph?'顶点。':'结点。'))
  }
  fixed=[...a.keys()];active=[]
  return finish('排序完成，所有元素已按升序排列。')

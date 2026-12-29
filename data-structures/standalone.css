@@ -1,0 +1,155 @@
+#labLinks:empty{display:none}
+#labLinks a,#studioTabs a{display:flex;align-items:center;gap:12px;text-decoration:none;color:#37544c;font-weight:600;padding:11px;border-radius:9px}
+#labLinks a{font-size:15px}
+#labLinks a:hover,#studioTabs a:hover{background:#eff6f3}
+#labLinks [aria-current=page],#studioTabs [aria-current=page]{color:#057151;background:#dff4eb}
+#labLinks [aria-current=page]:after{content:"";width:6px;height:6px;border-radius:50%;margin-left:auto;background:#07815f}
+#labLinks h4{margin-top:22px}
+#labLinks+h4{border-top:1px solid #e4eae7;margin:14px 0 10px;padding:18px 12px 0}
+.standalone .modes{display:none}
+#studioTabs{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+#studioTabs a{font-size:14px;padding:10px 15px}
+.pointerPage #workbench{background:none;box-shadow:none;border:0;overflow:visible;border-radius:0}
+.memory,.memCpp{border-radius:17px;border:1px solid #dce6e1;background:#fff;box-shadow:0 2px 5px #203b2c04;overflow:hidden}
+.memBar,.memBar strong,.memHistory,.registers,.pathStrip,.pathStrip>div,.cppTabs,.memNotice,.saveNode{display:flex;align-items:center;gap:10px}
+.memBar{padding:15px 22px;border-bottom:1px solid #e5eae7;flex-wrap:wrap}
+.memBar strong{font-size:16px;font-weight:700;margin-right:auto}
+.memBar strong svg{color:#08805f}
+.memBar strong span{font:600 13px var(--mono);color:#407564;background:#e7f4ef;border-radius:6px;padding:3px 7px}
+.memHistory{gap:0}
+.memHistory button,.memCpp .memBar button{font-size:13px;color:#536863}
+.memBar .primary,.memEditor .primary{background:#087f5e;color:white;font-size:14px;min-height:40px;padding:10px 16px}
+.memory button.primary:hover{background:#096749;color:#fff}
+.memDesk{background-image:radial-gradient(#d3e7df .75px,transparent .95px);background-size:17px 17px;padding-top:1px;background-color:#fcfefd}
+.registers{padding:16px 22px 0;flex-wrap:wrap}
+.registers label,.memEditor label{border:0;background:none;padding:0;gap:7px;font-size:13px;color:#4e665f;font-weight:600}
+.registers b{font:600 15px var(--mono)}
+.headLabel{color:#08795a}
+.pLabel{color:#285fbd}
+.registers label:first-child{margin-right:10px}
+.memory select,#workbench .memory input,.registers button{font:500 14px var(--mono);border:1px solid #cfddd7;border-radius:8px;background:white;box-shadow:0 1px 2px #173e3005;height:38px;color:#25443b;padding:6px 10px}
+.memory select{cursor:pointer}
+.registers select{min-width:87px}
+.registers button{color:#265caf;background:#f3f7ff;border-color:#d4e0f5;font-size:13px}
+.registers button:hover:not(:disabled){background:#e6effe;color:#16468e}
+.registers button .lucide{width:15px}
+.deref{font:14px var(--mono);color:#345c98;margin-left:auto}
+#memoryScroll{overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+#memoryRow{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(44px,5vw,84px);min-width:max-content;padding:73px 32px 61px}
+#wires{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.memCard{position:relative;display:block;padding:0;flex:0 0 auto;width:clamp(160px,15vw,196px);background:#fff;color:#23453b;border:1.5px solid #a5cbbd;border-radius:13px;box-shadow:0 3px 8px #0b4c3409;overflow:visible;cursor:grab;user-select:none;touch-action:pan-y}
+.memCard:hover:not(:disabled){background:white;color:inherit;border-color:#128d69}
+.memCard[aria-pressed=true]{border-color:#008760;box-shadow:0 0 0 3px #0a91651c,0 5px 10px #0a563310}
+.memCard.cyclic{border-color:#ca5a55;box-shadow:0 0 0 3px #e14d3614}
+.memCard.loose{border:1.5px dashed #d49a42}
+.memCard:focus-visible{outline:3px solid #386bd6;outline-offset:4px}
+.memCard.dragging{cursor:grabbing;opacity:.95;z-index:2;box-shadow:0 12px 25px #255a4933}
+#memoryRow:has(.dragging) #wires{opacity:.1}
+.memFlags{position:absolute;bottom:calc(100% + 10px);left:0;display:flex;gap:6px;align-items:end}
+.memFlags span{padding:3px 9px;border-radius:6px;font:600 13px/1.4 var(--mono);position:relative;color:white}
+.flag-head{background:#0b815e}.flag-p{background:#3569c8}
+.memFlags span:after{content:"";position:absolute;top:100%;left:calc(50% - 4px);border:4px solid transparent;border-top-color:#0b815e}
+.memFlags .flag-p:after{border-top-color:#3569c8}
+.addrBar{display:flex;align-items:center;gap:6px;padding:9px 10px;color:#336252;background:#edf8f3;border-radius:12px 12px 0 0;font-size:13px;border-bottom:1px solid #d3e6dd}
+.addrBar .lucide{width:15px;color:#86aa9e}
+.addrBar b{font:600 17px var(--mono);color:#057456}
+.addrBar small{margin-left:auto;font:12px var(--mono);color:#748981}
+.loose .addrBar{background:#fff7e8}
+.cyclic .addrBar{background:#ffefee}
+.memFields{display:grid;grid-template-columns:1fr 1fr;padding:13px 0 14px}
+.memFields span{display:flex;flex-direction:column;gap:5px;color:#6e817b;font-size:12px;font-weight:550;line-height:17px}
+.memFields span+span{border-left:1px solid #e2ebe6;font-family:var(--mono)}
+.memFields b{font:600 22px/1.25 var(--mono);letter-spacing:-.5px;color:#1c3830}
+.memFields span+span b{color:#11795d}
+.cyclic .memFields span+span b{color:#bf4545}
+.pathStrip{justify-content:center;font-size:13px;padding:0 18px 18px;flex-wrap:wrap;color:#597369}
+.pathStrip strong{font-weight:500}
+.pathStrip>div{min-width:0;flex-wrap:wrap;gap:6px;justify-content:center}
+.pathStrip span{background:#ebf5f0;font:600 14px var(--mono);padding:4px 9px;color:#22644f;border-radius:6px}
+.pathStrip svg{color:#7da798;width:15px}
+.memDetails{border-top:1px solid #dfeae4;padding:18px 22px}
+.memEditor{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.25fr auto;align-items:end;gap:14px}
+.memEditor label{display:grid;min-width:0;width:100%;grid-template-columns:minmax(0,1fr);line-height:1.5}
+.memEditor select,#workbench .memEditor input{display:block;width:100%;height:40px;min-width:0}
+.memEditor select:focus,#workbench .memEditor input:focus{outline:2px solid #7bcbb3;outline-offset:1px}
+.createLabel{align-self:center;color:#097957;font-size:15px}
+.memNotice{margin-top:14px;color:#61766e;font-size:13px;line-height:1.65}
+.memNotice.warn{color:#995114}
+.memDetails #workError:not(:empty){margin-top:12px}
+.memCpp{margin-top:18px}
+.memCpp .memBar{border:0;gap:18px;padding-bottom:8px}
+.memCpp .memBar strong{margin:0}
+.cppTabs{gap:2px;background:#f0f4f2;border-radius:8px;padding:3px}
+.cppTabs button{padding:6px 11px;font-weight:550;border-radius:6px}
+.memCpp .cppTabs button[aria-pressed=true]{background:#fff;color:#037355;box-shadow:0 1px 3px #0c493416}
+.memCpp [data-ui=copy]{margin-left:auto}
+#pointerCode{background:#f6f9f7;border-left:3px solid #149671;font:14px/1.8 var(--mono);margin:6px 22px;padding:10px 15px;overflow:auto;color:#1f5648;border-radius:0 8px 8px 0;max-height:360px}
+.memCpp p{font-size:13px;color:#667d73;margin:12px 22px 18px;line-height:1.6}
+/* Leave room for the first insertion before horizontal scrolling is needed. */
+@media(min-width:821px){
+ #memoryScroll{container-type:inline-size}
+ #memoryRow:has(.memCard:nth-of-type(4)){gap:4cqw;padding-inline:14px}
+ #memoryRow:has(.memCard:nth-of-type(4)) .memCard{width:clamp(150px,calc(22cqw - 7px),196px)}
+}
+@media(max-width:1150px){
+ .memEditor{gap:9px}
+ .registers{gap:7px}
+ .registers button{font-size:12px}
+ .deref{font-size:12px}
+ .memBar,.memDetails{padding-inline:16px}
+}
+@media(max-width:820px){
+ .memEditor{grid-template-columns:1fr 1fr;gap:12px}
+ .saveNode,.createLabel{grid-column:1/-1}
+ .saveNode button{flex:1}
+ .registers{padding:12px 14px 0}
+ .memBar{gap:7px;justify-content:space-between}
+ .memHistory{order:3;width:100%;justify-content:space-around}
+ .memCpp .memBar{gap:8px}
+ .memCpp .memBar strong{font-size:15px}
+ .memCpp .cppTabs{order:3;width:100%}.cppTabs button{flex:1}
+ #memoryRow{gap:38px;padding-inline:18px}
+ #pointerCode{margin:6px 14px;font-size:13px}
+ .memCpp p{margin-inline:14px}
+ .memDetails{padding:13px 15px}
+ .memCard{width:150px}
+ .memFields b{font-size:19px}
+ .memBar .primary{min-height:34px;padding:8px 12px}
+ #studioTabs{gap:4px}#studioTabs a{font-size:13px;padding:9px}
+}
+@media(max-width:530px){
+ .registers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .registers label{justify-content:space-between}
+ .registers label:first-child{margin:0}
+ .registers select{min-width:0;flex:1;padding:6px 4px}
+ .deref{grid-column:1/-1;justify-self:center;margin:0}
+ .registers button{padding:6px 3px;font-size:12px;gap:3px}
+ .memHistory button{padding:6px}
+ .memFields b{font-size:17px}
+ .addrBar{padding:8px 6px;gap:4px}.addrBar b{font-size:15px}
+ .memCard{width:132px}
+ #memoryRow{padding:66px 14px 50px;gap:33px}
+ .pathStrip{gap:6px;padding:0 10px 12px}
+ .pathStrip span{font-size:12px;padding:3px 6px}
+ .memBar{padding:12px 14px}
+ .memNotice{font-size:12px}
+}
+/* Keep the three starter nodes visible together on a phone. */
+@media(max-width:530px){
+ #memoryRow{padding:54px 6px 50px;gap:19px}
+ .memCard{width:clamp(92px,calc((100vw - 80px) / 3),132px);border-radius:10px}
+ .addrBar{gap:3px;padding:7px 5px;border-radius:9px 9px 0 0;font-size:11px}
+ .addrBar svg{display:none}
+ .addrBar b{font-size:14px}.addrBar small{font-size:10px}
+ .memFields{padding:10px 0}
+ .memFields span{gap:3px;font-size:11px}
+ .memFields b{font-size:clamp(14px,3.9vw,17px)}
+ .memFlags span{font-size:11px;padding:2px 6px}
+ .memFlags{gap:4px}
+ .pathStrip{padding-bottom:10px}
+ .memBar{gap:4px}
+ .memHistory button{padding:4px 6px}
+ .memEditor{gap:9px}
+ .memEditor select,#workbench .memEditor input{height:38px}
+ .memDetails{padding-block:11px}
+}

@@ -105,38 +105,44 @@ void heapSort(int a[], int n) {
         std::copy(out.begin(), out.end(), a);@pass
     }
 }`,
- bfs:`// 邻接表按编号升序排列，从顶点 0 出发
-void bfs(const std::vector<std::vector<int>>& g) {
-    if (g.empty()) return;
+ bfs:`// g 为按选定顺序排列的邻接表
+void bfs(const std::vector<std::vector<int>>& g, int start) {
     std::vector<bool> seen(g.size());
-    std::queue<int> q;
-    seen[0] = true;
-    q.push(0);
-    while (!q.empty()) {
-        int v = q.front();@take
-        q.pop();@take
-        std::cout << v << ' ';@take
-        for (int w : g[v]) {@scan
-            if (!seen[w]) {
+    for (int i = -1; i < int(g.size()); ++i) {
+        int root = i < 0 ? start : i;
+        if (seen[root]) continue;
+        std::queue<int> q;
+        seen[root] = true;
+        q.push(root);
+        while (!q.empty()) {
+            int v = q.front(); q.pop();@take
+            std::cout << char('A' + v) << ' ';@take
+            for (int w : g[v]) {@scan
+                if (seen[w]) continue;
                 seen[w] = true;@push
                 q.push(w);@push
             }
         }
     }
 }`,
- dfs:`// 从 0 出发，seen 初始全为 false
-void dfs(const std::vector<std::vector<int>>& g,
-         int v, std::vector<bool>& seen) {
-    seen[v] = true;@visit
-    std::cout << v << ' ';@visit
-    for (int w : g[v])@scan
-        if (!seen[w]) dfs(g, w, seen);@scan
+ dfs:`// g 为按选定顺序排列的邻接表
+void dfs(const std::vector<std::vector<int>>& g, int start) {
+    std::vector<bool> seen(g.size());
+    std::function<void(int)> visit = [&](int v) {
+        seen[v] = true;@visit
+        std::cout << char('A' + v) << ' ';@visit
+        for (int w : g[v])@scan
+            if (!seen[w]) visit(w);@scan
+    };
+    visit(start);
+    for (int i = 0; i < int(g.size()); ++i)
+        if (!seen[i]) visit(i);
 }`
 }
 for(const [position,name] of ['pre','mid','post'].entries()){
  const lines=['    '+name+'(p->left);','    '+name+'(p->right);']
  lines.splice(position,0,"    std::cout << p->value << ' ';@visit")
- cpp[name]=['struct Node { int value; Node *left, *right; };',
+ cpp[name]=['struct Node { std::string value; Node *left, *right; };',
    'void '+name+'(const Node* p) {','    if (!p) return;',...lines,'}'].join('\n')
 }
 function circularCpp(method,empty,full){
@@ -161,9 +167,10 @@ function circularCpp(method,empty,full){
     }
 };`
 }
-const headers='#include <algorithm>\n#include <iostream>\n#include <queue>\n#include <vector>\n\n'
+const headers='#include <string>\n#include <stack>\n#include <utility>\n#include <functional>\n#include <algorithm>\n#include <iostream>\n#include <queue>\n#include <vector>\n\n'
 function cppTags(k,f,after){
  if(!f)return ''
+ if(f.tag!==undefined)return f.tag
  if(f.answer===null)return search()&&!f.active.length?'miss':''
  if(k==='select'){
   if(after&&f.stage==='compare'&&f.answer)return 'update'

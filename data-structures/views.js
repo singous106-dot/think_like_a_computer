@@ -52,11 +52,11 @@ function renderView(f,done){
  el.dataset.kind=key
  let html=''
  if(network||heap){
-  const coords=graph()?[[50,13],[24,45],[76,45],[8,85],[38,85],[62,85],[92,85]]:data.map((_,i)=>{
+  const coords=graph()?net.coords:tree()?treeModel.coords:data.map((_,i)=>{
    const d=Math.floor(Math.log2(i+1)),width=2**d
    return [(i+1.5-width)*100/width,12+76*d/Math.floor(Math.log2(n))]
   })
-  const links=graph()?edges:data.slice(1).map((_,i)=>[i>>1,i+1])
+  const links=graph()?net.links:tree()?treeModel.links:data.slice(1).map((_,i)=>[i>>1,i+1])
   const path=f.path||[],queue=f.queue||[]
   const style=i=>{
    if(has(i))return 'settled'
@@ -68,7 +68,7 @@ function renderView(f,done){
    const active=heap?i===f.parent&&j<f.size:path.some((v,t)=>t&&[i,j].includes(v)&&[i,j].includes(path[t-1]))
    return '<line data-edge="'+i+'-'+j+'" class="'+(active?'on':heap&&j>=f.size?'off':'')+'" x1="'+coords[i][0]+'%" y1="'+coords[i][1]+'%" x2="'+coords[j][0]+'%" y2="'+coords[j][1]+'%"/>'
   }).join('')
-  const nodes=coords.map(([x,y],i)=>'<div class="vertex '+style(i)+'" style="left:'+x+'%;top:'+y+'%"><button data-i="'+i+'" data-token="node'+f.ids[i]+'">'+f.a[i]+'</button><small>'+i+'</small></div>').join('')
+  const nodes=coords.map(([x,y],i)=>'<div class="vertex '+style(i)+'" style="left:'+x+'%;top:'+y+'%"><button data-i="'+i+'" data-token="node'+f.ids[i]+'">'+f.a[i]+'</button>'+(!graph()||net.numbers?'<small>'+i+'</small>':'')+'</div>').join('')
   if(heap){
    if(done)legend(fixed)
    else if(f.stage==='ready')legend(['hot','堆顶最大值'],['idle','满足堆序'])
@@ -78,12 +78,12 @@ function renderView(f,done){
    legend(['hot',key==='bfs'?'队首':'当前路径末端'],key==='bfs'?['choice','已发现']:['idle','未访问'],['settled','已访问'])
    html='<div class="caption">'+f.rule+'</div>'
   }
-  html+='<div class="network '+(n>7?'deep':'')+'"><svg>'+lines+'</svg>'+nodes+'</div>'
+  html+='<div class="network '+(n>7?'deep':'')+'" '+(tree()?'style="height:'+Math.max(180,treeModel.depth*63)+'px"':'')+'><svg>'+lines+'</svg>'+nodes+'</div>'
   if(heap)html+=row(f.a.map((v,i)=>tile(i,v,style(i)+(i===f.size-1&&i<n-1?' boundary':''),'','cell'+f.ids[i])))
   else{
    const list=key==='bfs'?queue:path
-   html+=stripLabel(key==='bfs'?'待访问队列':key==='dfs'?'递归栈':'当前路径',list.map(i=>chip(graph()?i:data[i],'path'+i)))
-   html+=stripLabel('访问序列',f.seq.map((v,t)=>chip(graph()?f.fixed[t]:v,key==='bfs'?'path'+f.fixed[t]:'visit'+t)))
+   html+=stripLabel(key==='bfs'?'待访问队列':key==='dfs'?'递归栈':'当前路径',list.map(i=>chip(data[i],'path'+i)))
+   html+=stripLabel('访问序列',f.seq.map((v,t)=>chip(v,key==='bfs'?'path'+f.fixed[t]:'visit'+t)))
   }
  }else if(key==='merge'){
   legend(['choice','段首可选'],['idle','待合并'],['hot','刚写入'])
@@ -117,7 +117,7 @@ function renderView(f,done){
   }).join('')+'</div>'
   html+='<div class="selBands" style="--n:'+n+'">'+(locked?'<span style="grid-column:span '+locked+'">已归位 '+locked+'</span>':'')+
    (locked<n?'<b style="grid-column:span '+(n-locked)+'">未归位 '+(n-locked)+'</b>':'')+'</div>'
- }else if(group()===5){
+ }else if(category()==='sort'){
   const max=Math.max(...data)
   legend(base,['hot','比较中'],['settled',key==='insert'?'局部有序':'已排序'])
   html='<div class="bars">'+f.a.map((v,i)=>'<div class="col '+(f.active.includes(i)?'current':has(i)?'faded':'idle')+'"><button data-token="bar'+f.ids[i]+'" data-i="'+i+'" style="height:'+Math.round(v/max*74+20)+'%">'+v+'</button><small>'+i+'</small></div>').join('')+'</div>'
